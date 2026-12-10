@@ -1,4 +1,36 @@
-interface PaymentStrategy {
+interface Coffee { // Component
+String getDescription();
+int getCost();
+}c
+lass PlainCoffee implements Coffee { // Concrete component
+public String getDescription() { return "Plain Coffee"; }
+public int getCost() { return 100; }
+}a
+bstract class CoffeeDecorator implements Coffee { // Decorator
+protected Coffee coffee;
+CoffeeDecorator(Coffee c) { this.coffee = c; }
+}c
+lass Milk extends CoffeeDecorator { // Concrete decorators
+Milk(Coffee c) { super(c); }
+public String getDescription() {
+return coffee.getDescription() + ", Milk";
+}
+public int getCost() { return coffee.getCost() + 20; }
+}c
+lass Sugar extends CoffeeDecorator {
+Sugar(Coffee c) { super(c); }
+public String getDescription() {
+return coffee.getDescription() + ", Sugar";
+}
+public int getCost() { return coffee.getCost() + 10; }
+}
+public class Main {
+public static void main(String[] args) {
+Coffee order = new Sugar(new Milk(new PlainCoffee()));
+System.out.println(order.getDescription()
++ " = " + order.getCost() + " Tk");
+}
+} interface PaymentStrategy {
     void pay(int amount);
 }
 class CardPayment implements PaymentStrategy {
